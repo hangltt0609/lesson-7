@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Analyzer: The Global Future Leaders Scholarship</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .reading-font {
+            font-family: 'Merriweather', serif;
+        }
+        /* Hiệu ứng highlight dẫn chứng trong bài đọc */
+        .evidence-highlight {
+            background-color: #fef08a; /* yellow-200 */
+            border-bottom: 2px solid #eab308; /* yellow-500 */
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .evidence-active {
+            background-color: #fde047 !important; /* yellow-300 */
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.45);
+            animation: pulseHighlight 1.5s infinite;
+        }
+        @keyframes pulseHighlight {
+            0%, 100% { background-color: #fde047; }
+            50% { background-color: #fef9c3; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .en-text-container {
+            cursor: text;
+        }
+        #dictPopup {
+            animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-blue-950 text-white sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-600 text-xs font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">IELTS Reading • Table Completion</span>
+                        <span class="text-blue-200 text-sm">Song ngữ Anh - Việt & Từ điển Double-Click</span>
+                    </div>
+                    <h1 id="mainPassageTitle" class="text-xl sm:text-2xl font-bold mt-1 flex items-center gap-2">
+                        <span>💼 Bài 2: Internship Programmes for University Students</span>
+                    </h1>
+                </div>
+                
+                <!-- Toolbar Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="toggleVietBtn" onclick="toggleVietnamese()" class="px-3 py-1.5 bg-blue-800 hover:bg-blue-700 text-sm font-medium rounded-lg transition flex items-center gap-1.5 border border-blue-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                        <span id="toggleVietText">Ẩn cột Tiếng Việt</span>
+                    </button>
+                    <button id="toggleHighlightBtn" onclick="toggleAllHighlights()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-semibold rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        <span id="toggleHighlightText">Hiện tất cả dẫn chứng</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Passage Switcher Tabs -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-blue-800/70">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 mr-1">Chọn bài luyện tập:</span>
+                <button id="tab-btn-1" onclick="switchPassage(1)" class="px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-blue-900/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70">
+                    <span>🎓 Bài 1: The Global Future Leaders Scholarship</span>
+                    <span class="text-[11px] bg-blue-950/60 px-2 py-0.5 rounded-full">Q1–8</span>
+                </button>
+                <button id="tab-btn-2" onclick="switchPassage(2)" class="px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-amber-400 text-slate-950 shadow-sm">
+                    <span>💼 Bài 2: Internship Programmes Comparative Study</span>
+                    <span class="text-[11px] bg-slate-900/15 px-2 py-0.5 rounded-full">Q1–8</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Section 1: Bilingual Reading Passage -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <h2 id="passageSubHeader" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>Bài đọc song song Anh - Việt: Internship Programmes for University Students: A Comparative Study</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Mẹo: <strong>Nhấn đúp (double-click)</strong> vào bất kỳ từ tiếng Anh nào để tra từ điển Anh - Việt, hoặc nhấn <strong>"🔍 Dẫn chứng"</strong> ở bảng câu hỏi bên dưới.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-yellow-200 border border-yellow-500 inline-block"></span> Vùng chứa đáp án</span>
+                </div>
+            </div>
+
+            <!-- Column Headers (Desktop) -->
+            <div id="passageHeader" class="hidden md:grid md:grid-cols-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div class="px-6 py-3 border-r border-slate-200 text-blue-950">🇬🇧 English Text (Văn bản gốc)</div>
+                <div class="px-6 py-3 text-emerald-900 viet-col">🇻🇳 Vietnamese Translation (Bản dịch sát nghĩa)</div>
+            </div>
+
+            <!-- Passage Content Container -->
+            <div id="passageContainer" class="divide-y divide-slate-200">
+                <!-- Paragraphs injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Table Completion Questions (1-8) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded">Table Completion</span>
+                    <h2 id="quizSectionTitle" class="text-xl font-bold text-slate-800 flex items-center gap-2 mt-1.5">
+                        <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span>Complete the table below (Questions 1–8)</span>
+                    </h2>
+                    <p id="quizInstruction" class="text-sm text-slate-600 mt-1">Write <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS</span> for each answer.</p>
+                </div>
+                <div id="scoreBadge" class="hidden px-4 py-2 rounded-xl bg-blue-50 border border-blue-300 text-blue-950 font-bold text-sm">
+                    Điểm số: <span id="scoreValue" class="text-lg text-blue-700">0</span> / 8
+                </div>
+            </div>
+
+            <!-- TABLE 1: PASSAGE 1 (THE GLOBAL FUTURE LEADERS SCHOLARSHIP) -->
+            <div id="exercise-passage-1" class="hidden overflow-x-auto rounded-xl border-2 border-slate-800 shadow-sm">
+                <table class="w-full text-left border-collapse text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-slate-900 text-white font-bold text-center">
+                            <th class="py-3.5 px-4 border-r border-slate-700 w-1/5">Feature</th>
+                            <th class="py-3.5 px-4 border-r border-slate-700 w-2/5">Description</th>
+                            <th class="py-3.5 px-4 w-2/5">Benefits</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-300 text-slate-800">
+                        
+                        <!-- Row 1: Financial Support (1) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td rowspan="2" class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                Financial Support
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Covers up to</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (1)
+                                        <input type="text" id="p1-input-q1" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-28 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <span>of tuition fees</span>
+                                    <button onclick="locateEvidence(1)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 1</button>
+                                </div>
+                                <div id="p1-feedback-q1" class="text-xs font-bold mt-1"></div>
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Reduces students' financial pressure
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: Financial Support (2) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Provides an annual allowance of</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (2)
+                                        <input type="text" id="p1-input-q2" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <button onclick="locateEvidence(2)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 2</button>
+                                </div>
+                                <div id="p1-feedback-q2" class="text-xs font-bold mt-1"></div>
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Helps students focus on their studies
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: International Experience (3) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td rowspan="2" class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                International Experience
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                Students study at a partner university
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Gain exposure to different</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (3)
+                                        <input type="text" id="p1-input-q3" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <span>and education framework.</span>
+                                    <button onclick="locateEvidence(3)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 3</button>
+                                </div>
+                                <div id="p1-feedback-q3" class="text-xs font-bold mt-1"></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4: International Experience (4) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Living overseas develops independence and</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (4)
+                                        <input type="text" id="p1-input-q4" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-36 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <button onclick="locateEvidence(4)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 4</button>
+                                </div>
+                                <div id="p1-feedback-q4" class="text-xs font-bold mt-1"></div>
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Helps students adjust to new environments
+                            </td>
+                        </tr>
+
+                        <!-- Row 5: Academic Development (5) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td rowspan="2" class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                Academic Development
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Students receive support from a</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (5)
+                                        <input type="text" id="p1-input-q5" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-36 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <span>assigned by the faculty</span>
+                                    <button onclick="locateEvidence(5)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 5</button>
+                                </div>
+                                <div id="p1-feedback-q5" class="text-xs font-bold mt-1"></div>
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Improves academic progress
+                            </td>
+                        </tr>
+
+                        <!-- Row 6: Academic Development (Static) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                Access to research facilities and specialised courses
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Strengthens students' qualifications
+                            </td>
+                        </tr>
+
+                        <!-- Row 7: Career Development (6) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td rowspan="2" class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                Career Development
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                Includes internships and leadership workshops
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Provides real-world</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (6)
+                                        <input type="text" id="p1-input-q6" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-36 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <button onclick="locateEvidence(6)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 6</button>
+                                </div>
+                                <div id="p1-feedback-q6" class="text-xs font-bold mt-1"></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 8: Career Development (Static) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                Students meet representatives from major companies
+                            </td>
+                            <td class="py-4 px-4 leading-relaxed">
+                                Build professional connections
+                            </td>
+                        </tr>
+
+                        <!-- Row 9: Selection Process (7) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td rowspan="2" class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                Selection Process
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="font-semibold mb-1.5">Application requires:</div>
+                                <div class="flex flex-wrap items-start justify-between gap-2 pl-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span>• Academic results, letters of recommendation and a</span>
+                                        <span class="inline-flex items-center font-bold text-blue-900">
+                                            (7)
+                                            <input type="text" id="p1-input-q7" autocomplete="off" placeholder="..." 
+                                                class="ml-1.5 px-2.5 py-0.5 w-44 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                        </span>
+                                    </div>
+                                    <button onclick="locateEvidence(7)" class="text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition shrink-0">🔍 Dẫn chứng 7</button>
+                                </div>
+                                <div id="p1-feedback-q7" class="text-xs font-bold mt-1 pl-4"></div>
+                            </td>
+                            <td class="py-4 px-4 bg-slate-50/40"></td>
+                        </tr>
+
+                        <!-- Row 10: Selection Process (Static bullet) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="pl-2">• An essay about ambitions and long-term goals</div>
+                            </td>
+                            <td class="py-4 px-4 bg-slate-50/40"></td>
+                        </tr>
+
+                        <!-- Row 11: Programme Goal (8) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-4 px-4 font-bold text-blue-950 border-r border-slate-300 align-top bg-slate-50/70">
+                                Programme Goal
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-300 leading-relaxed">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span>Aims to train</span>
+                                    <span class="inline-flex items-center font-bold text-blue-900">
+                                        (8)
+                                        <input type="text" id="p1-input-q8" autocomplete="off" placeholder="..." 
+                                            class="ml-1.5 px-2.5 py-0.5 w-36 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                    </span>
+                                    <span>for the future and encourage others to follow their dreams</span>
+                                    <button onclick="locateEvidence(8)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 8</button>
+                                </div>
+                                <div id="p1-feedback-q8" class="text-xs font-bold mt-1"></div>
+                            </td>
+                            <td class="py-4 px-4 bg-slate-50/40"></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TABLE 2: PASSAGE 2 (INTERNSHIP PROGRAMMES COMPARATIVE STUDY) -->
+            <div id="exercise-passage-2" class="overflow-x-auto rounded-xl border-2 border-slate-800 shadow-sm">
+                <table class="w-full text-left border-collapse text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-slate-900 text-white font-bold text-center">
+                            <th class="py-3.5 px-4 border-r border-slate-700 w-1/6">Company</th>
+                            <th class="py-3.5 px-4 border-r border-slate-700 w-5/12">Strengths</th>
+                            <th class="py-3.5 px-4 w-5/12">Weaknesses</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-400 text-slate-800">
+                        
+                        <!-- Row 1: Google (Q1 & Q2) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-5 px-4 font-bold text-blue-950 border-r border-slate-400 align-middle bg-slate-50/70 text-base">
+                                Google
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-400 align-top leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <span>Get real project experience</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Assigned a personal mentor and given</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (1)
+                                                <input type="text" id="p2-input-q1" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>every week</span>
+                                            <button onclick="locateEvidence(1)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 1</button>
+                                        </div>
+                                        <div id="p2-feedback-q1" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-top leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Heavy</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (2)
+                                                <input type="text" id="p2-input-q2" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>and poor work-life balance</span>
+                                            <button onclick="locateEvidence(2)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 2</button>
+                                        </div>
+                                        <div id="p2-feedback-q2" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <span>Fast-paced working environment</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: Deloitte (Q3, Q4 & Q5) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-5 px-4 font-bold text-blue-950 border-r border-slate-400 align-middle bg-slate-50/70 text-base">
+                                Deloitte
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-400 align-top leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <span>Join meetings, do research and presentations</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Regular</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (3)
+                                                <input type="text" id="p2-input-q3" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>about different skills</span>
+                                            <button onclick="locateEvidence(3)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 3</button>
+                                        </div>
+                                        <div id="p2-feedback-q3" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Interact with</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (4)
+                                                <input type="text" id="p2-input-q4" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>from different fields.</span>
+                                            <button onclick="locateEvidence(4)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 4</button>
+                                        </div>
+                                        <div id="p2-feedback-q4" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-middle leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <span>Limited individual mentoring</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Too much time spent preparing presentation</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (5)
+                                                <input type="text" id="p2-input-q5" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-28 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <button onclick="locateEvidence(5)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 5</button>
+                                        </div>
+                                        <div id="p2-feedback-q5" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: Unilever (Q6, Q7 & Q8) -->
+                        <tr class="bg-white hover:bg-blue-50/30 transition">
+                            <td class="py-5 px-4 font-bold text-blue-950 border-r border-slate-400 align-middle bg-slate-50/70 text-base">
+                                Unilever
+                            </td>
+                            <td class="py-4 px-4 border-r border-slate-400 align-top leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Prioritise</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (6)
+                                                <input type="text" id="p2-input-q6" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>and department rotations</span>
+                                            <button onclick="locateEvidence(6)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 6</button>
+                                        </div>
+                                        <div id="p2-feedback-q6" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <span>A better understanding of the company</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 align-top leading-relaxed space-y-2.5">
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Internship period was too</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (7)
+                                                <input type="text" id="p2-input-q7" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-28 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <button onclick="locateEvidence(7)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 7</button>
+                                        </div>
+                                        <div id="p2-feedback-q7" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="font-bold text-slate-700">•</span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span>Limited opportunity to gain</span>
+                                            <span class="inline-flex items-center font-bold text-blue-900">
+                                                (8)
+                                                <input type="text" id="p2-input-q8" autocomplete="off" placeholder="..." 
+                                                    class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-blue-600 bg-blue-50/50 text-slate-900 font-semibold rounded-t focus:outline-none focus:border-blue-800 focus:bg-white text-center text-sm">
+                                            </span>
+                                            <span>knowledge</span>
+                                            <button onclick="locateEvidence(8)" class="ml-auto text-xs font-medium text-blue-800 bg-blue-100 hover:bg-blue-200 px-2 py-0.5 rounded transition">🔍 Dẫn chứng 8</button>
+                                        </div>
+                                        <div id="p2-feedback-q8" class="text-xs font-bold mt-1"></div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-center gap-4">
+                <button onclick="checkAnswers()" class="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Kiểm tra đáp án (Check Answers)
+                </button>
+                <button onclick="showAllAnswers()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    Xem toàn bộ đáp án
+                </button>
+                <button onclick="resetQuiz()" class="px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Làm lại (Reset)
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 3: Comprehensive Paraphrase & Explanation Table -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white px-6 py-5">
+                <h2 id="tableSectionTitle" class="text-xl font-bold flex items-center gap-2">
+                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 2: Questions 1–8)</span>
+                </h2>
+                <p id="tableSectionSubtitle" class="text-slate-300 text-sm mt-1">Phân tích chi tiết cách bảng câu hỏi biến đổi từ vựng (Paraphrase) từ bài đọc và lý do chọn từ chuẩn xác.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase text-slate-600 tracking-wider">
+                            <th class="py-3.5 px-4 w-16 text-center">Câu</th>
+                            <th class="py-3.5 px-4 w-44">Đáp án chuẩn</th>
+                            <th class="py-3.5 px-4 w-1/4">Thông tin trong Bảng Câu Hỏi<br><span class="font-normal text-slate-400 normal-case">(Keywords in Table)</span></th>
+                            <th class="py-3.5 px-4 w-1/4">Cụm từ Paraphrase trong Bài<br><span class="font-normal text-slate-400 normal-case">(Evidence in Passage)</span></th>
+                            <th class="py-3.5 px-4">Giải thích tư duy & Ngữ pháp<br><span class="font-normal text-slate-400 normal-case">(Why this word/number fits)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="paraphraseTableBody" class="divide-y divide-slate-200 text-sm">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm mt-12">
+        <p>Công cụ học tập IELTS Reading song ngữ & phân tích Table Completion • Tích hợp tra từ điển Anh - Việt.</p>
+    </footer>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 text-sm font-medium">
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <!-- Floating English-Vietnamese Dictionary Popup -->
+    <div id="dictPopup" class="hidden fixed z-50 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-blue-300 overflow-hidden text-left">
+        <div class="bg-gradient-to-r from-blue-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span id="dictWord" class="text-lg font-bold tracking-wide capitalize">word</span>
+                <span id="dictPhonetic" class="text-xs text-blue-200 font-mono">/wɜːd/</span>
+                <button onclick="speakWord()" title="Nghe phát âm" class="p-1.5 bg-blue-700 hover:bg-blue-600 rounded-full transition text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+            </div>
+            <button onclick="closeDictPopup()" class="text-blue-200 hover:text-white p-1 rounded-lg transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="dictContent" class="p-4 text-sm text-slate-700 max-h-72 overflow-y-auto space-y-2.5">
+            <!-- Nội dung từ điển -->
+        </div>
+    </div>
+
+    <script>
+        // 1. DỮ LIỆU ĐA BÀI ĐỌC (BÀI 1: SCHOLARSHIP | BÀI 2: INTERNSHIP PROGRAMMES)
+        let currentPassageId = 2;
+
+        const passagesDB = {
+            1: {
+                headerTitle: "🎓 Bài 1: The Global Future Leaders Scholarship",
+                subHeader: "Bài đọc song song Anh - Việt: The Global Future Leaders Scholarship",
+                quizInstruction: `Write <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS AND/OR A NUMBER</span> for each answer.`,
+                tableTitle: "Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 1: Questions 1–8)",
+                tableSubtitle: "Phân tích chi tiết cách bảng câu hỏi biến đổi từ vựng (Paraphrase) từ bài đọc và lý do chọn từ/số chuẩn xác.",
+                paragraphs: [
+                    {
+                        enTitle: "Paragraph 1–2 (Overview & History)",
+                        viTitle: "Đoạn 1–2 (Tổng quan & Lịch sử thành lập)",
+                        enHtml: `Every year, thousands of students around the world apply for international scholarship programmes in order to pursue higher education overseas. One of the most well-known programmes is the Global Future Leaders Scholarship, which is jointly offered by the University of Melbourne in Australia and several partner institutions in Asia and Europe.<br><br>The programme was established in 2015 with the aim of supporting outstanding students who demonstrate strong academic performance, leadership potential, and a commitment to making a positive contribution to society. Since its launch, more than 2,000 students from over 40 countries have benefited from the programme.`,
+                        viHtml: `Hàng năm, hàng nghìn sinh viên trên khắp thế giới nộp đơn xin các chương trình học bổng quốc tế để theo đuổi bậc giáo dục đại học ở nước ngoài. Một trong những chương trình nổi tiếng nhất là Học bổng Nhà lãnh đạo Tương lai Toàn cầu (Global Future Leaders Scholarship), được đồng tài trợ bởi Đại học Melbourne tại Úc cùng một số tổ chức đối tác ở châu Á và châu Âu.<br><br>Chương trình được thành lập vào năm 2015 với mục tiêu hỗ trợ những sinh viên xuất sắc thể hiện thành tích học tập nổi bật, tiềm năng lãnh đạo và cam kết đóng góp tích cực cho xã hội. Kể từ khi ra mắt, hơn 2.000 sinh viên đến từ hơn 40 quốc gia đã được hưởng lợi từ chương trình này.`
+                    },
+                    {
+                        enTitle: "Paragraph 3 (Financial Support)",
+                        viTitle: "Đoạn 3 (Hỗ trợ tài chính)",
+                        enHtml: `One of the key features of the scholarship is its financial support package. <span id="ev-1" class="evidence-span">Successful applicants may receive up to 100% tuition fee coverage depending on their academic achievements.</span> <span id="ev-2" class="evidence-span">In addition, the programme provides a living allowance of AUD 12,000 each year</span> and a one-time travel grant to help students relocate to Australia. According to programme organisers, this support allows students to focus on their studies rather than worrying about financial difficulties.`,
+                        viHtml: `Một trong những đặc điểm nổi bật của học bổng là gói hỗ trợ tài chính. <span class="evidence-span">Các ứng viên trúng tuyển có thể nhận được mức tài trợ lên tới 100% học phí tùy thuộc vào thành tích học tập của họ.</span> <span class="evidence-span">Ngoài ra, chương trình còn cung cấp khoản trợ cấp sinh hoạt trị giá 12.000 đô la Úc (AUD 12,000) mỗi năm</span> và một khoản trợ cấp đi lại một lần để giúp sinh viên chuyển đến Úc. Theo ban tổ chức chương trình, sự hỗ trợ này cho phép sinh viên tập trung vào việc học thay vì phải lo lắng về những khó khăn tài chính.`
+                    },
+                    {
+                        enTitle: "Paragraph 4 (International Experience)",
+                        viTitle: "Đoạn 4 (Trải nghiệm quốc tế)",
+                        enHtml: `Another important aspect of the scholarship is the international learning experience. Students are encouraged to study abroad for at least one semester at a partner university. <span id="ev-3" class="evidence-span">This opportunity allows participants to experience different educational systems and cultures.</span> Many former recipients have reported that living overseas helped them step out of their comfort zone and broaden their horizons. <span id="ev-4" class="evidence-span">Students developed greater independence while studying abroad as they learned how to manage daily life on their own. Additionally, they also improved their adaptability in unfamiliar environments.</span>`,
+                        viHtml: `Một khía cạnh quan trọng khác của học bổng là trải nghiệm học tập quốc tế. Sinh viên được khuyến khích đi du học ít nhất một học kỳ tại một trường đại học đối tác. <span class="evidence-span">Cơ hội này cho phép người tham gia trải nghiệm các hệ thống giáo dục và nền văn hóa khác nhau.</span> Nhiều cựu sinh viên nhận học bổng chia sẻ rằng việc sống ở nước ngoài đã giúp họ bước ra khỏi vùng an toàn và mở mang tầm nhìn. <span class="evidence-span">Sinh viên phát triển tính tự lập cao hơn khi du học vì họ học được cách tự xoay xở cuộc sống hàng ngày. Ngoài ra, họ cũng cải thiện khả năng thích nghi trong những môi trường xa lạ.</span>`
+                    },
+                    {
+                        enTitle: "Paragraph 5 (Academic Development)",
+                        viTitle: "Đoạn 5 (Phát triển học thuật)",
+                        enHtml: `The programme places a strong emphasis on academic development. Scholarship holders have access to modern research facilities, specialised training courses, and academic mentoring. <span id="ev-5" class="evidence-span">Each student is assigned a faculty mentor who provides guidance throughout the degree programme.</span> As a result, students can develop advanced knowledge and improve their qualifications in their chosen fields.`,
+                        viHtml: `Chương trình đặt trọng tâm mạnh mẽ vào việc phát triển học thuật. Người nhận học bổng được tiếp cận với cơ sở vật chất nghiên cứu hiện đại, các khóa đào tạo chuyên sâu và sự cố vấn học thuật. <span class="evidence-span">Mỗi sinh viên được phân công một cố vấn thuộc khoa (faculty mentor), người sẽ hướng dẫn xuyên suốt chương trình cấp bằng.</span> Nhờ đó, sinh viên có thể phát triển kiến thức chuyên sâu và nâng cao trình độ chuyên môn trong lĩnh vực đã chọn.`
+                    },
+                    {
+                        enTitle: "Paragraph 6 (Career Development)",
+                        viTitle: "Đoạn 6 (Phát triển nghề nghiệp)",
+                        enHtml: `In addition to academic support, the scholarship offers a variety of career development opportunities. Participants can attend networking events, leadership workshops, and internship programmes organised by the university. Representatives from multinational companies such as Deloitte, Google, and Microsoft regularly participate in these events. <span id="ev-6" class="evidence-span">Through these activities, students can build professional connections and gain practical experience before graduation.</span>`,
+                        viHtml: `Bên cạnh hỗ trợ học thuật, học bổng còn mang đến nhiều cơ hội phát triển nghề nghiệp đa dạng. Người tham gia có thể dự các sự kiện kết nối mạng lưới, hội thảo lãnh đạo và các chương trình thực tập do trường đại học tổ chức. Đại diện từ các tập đoàn đa quốc gia như Deloitte, Google và Microsoft thường xuyên tham gia các sự kiện này. <span class="evidence-span">Thông qua những hoạt động này, sinh viên có thể xây dựng các mối quan hệ chuyên môn và tích lũy kinh nghiệm thực tế trước khi tốt nghiệp.</span>`
+                    },
+                    {
+                        enTitle: "Paragraph 7–8 (Selection Process & Programme Goal)",
+                        viTitle: "Đoạn 7–8 (Quy trình tuyển chọn & Mục tiêu chương trình)",
+                        enHtml: `However, gaining admission to the programme is highly competitive. <span id="ev-7" class="evidence-span">Applicants are required to submit academic transcripts, a personal statement, and two recommendation letters.</span> They must also provide an essay that demonstrates clear career ambitions and explains how the scholarship would help them achieve their long-term goals. In recent years, fewer than 8% of applicants were selected.<br><br>According to the programme director, <span id="ev-8" class="evidence-span">the ultimate purpose of the scholarship is not only to provide financial assistance but also to prepare future leaders.</span> Graduates are expected to use the skills and experiences they gain to contribute to their communities and inspire others to follow their dreams.`,
+                        viHtml: `Tuy nhiên, việc trúng tuyển vào chương trình có tính cạnh tranh rất cao. <span class="evidence-span">Ứng viên được yêu cầu nộp bảng điểm học tập, bài luận cá nhân (personal statement) và hai thư giới thiệu.</span> Họ cũng phải cung cấp một bài tiểu luận thể hiện tham vọng nghề nghiệp rõ ràng và giải thích học bổng sẽ giúp họ đạt được mục tiêu dài hạn như thế nào. Trong những năm gần đây, chưa đầy 8% số ứng viên được lựa chọn.<br><br>Theo giám đốc chương trình, <span class="evidence-span">mục đích tối hậu của học bổng không chỉ là hỗ trợ tài chính mà còn là đào tạo nên những nhà lãnh đạo tương lai.</span> Sinh viên tốt nghiệp được kỳ vọng sẽ sử dụng những kỹ năng và trải nghiệm tích lũy được để đóng góp cho cộng đồng và truyền cảm hứng cho những người khác theo đuổi ước mơ của họ.`
+                    }
+                ],
+                questions: [
+                    {
+                        id: 1,
+                        answers: ["100%", "100 percent"],
+                        displayAnswer: "100%",
+                        qKeyword: "• Covers up to (1) ___ of tuition fees",
+                        pEvidence: "• Successful applicants may receive up to <strong>100%</strong> tuition fee coverage",
+                        explanation: "<strong>Giới hạn từ/số:</strong> NO MORE THAN TWO WORDS AND/OR A NUMBER.<br><strong>Paraphrase:</strong> <em>Covers up to ___ of tuition fees</em> = <em>receive up to <strong>100%</strong> tuition fee coverage</em> (tài trợ lên tới 100% học phí). Số liệu cần điền là <strong>100%</strong>."
+                    },
+                    {
+                        id: 2,
+                        answers: ["aud 12,000", "12,000", "aud 12000", "12000"],
+                        displayAnswer: "AUD 12,000",
+                        qKeyword: "• Provides an annual allowance of (2) ___",
+                        pEvidence: "• provides a living allowance of <strong>AUD 12,000</strong> each year",
+                        explanation: "<strong>Giới hạn từ/số:</strong> Tối đa 2 từ và/hoặc 1 con số.<br><strong>Paraphrase:</strong> <em>an annual allowance</em> = <em>a living allowance ... each year</em> (trợ cấp sinh hoạt hàng năm). Con số kèm đơn vị tiền tệ trong bài là <strong>AUD 12,000</strong> (1 từ + 1 số)."
+                    },
+                    {
+                        id: 3,
+                        answers: ["cultures"],
+                        displayAnswer: "cultures",
+                        qKeyword: "• Gain exposure to different (3) ___ and education framework.",
+                        pEvidence: "• allows participants to experience different educational systems and <strong>cultures</strong>.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau tính từ <em>'different'</em> và song song với danh từ <em>'education framework'</em> cần một danh từ.<br><strong>Paraphrase:</strong> <em>Gain exposure to</em> = <em>experience</em> (trải nghiệm/tiếp xúc với); <em>education framework</em> = <em>educational systems</em> (hệ thống giáo dục). Danh từ còn lại đi kèm là <strong>cultures</strong> (các nền văn hóa)."
+                    },
+                    {
+                        id: 4,
+                        answers: ["adaptability"],
+                        displayAnswer: "adaptability",
+                        qKeyword: "• Living overseas develops independence and (4) ___<br>• Benefits: Helps students adjust to new environments",
+                        pEvidence: "• Students developed greater independence while studying abroad... Additionally, they also improved their <strong>adaptability</strong> in unfamiliar environments.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau liên từ <em>'and'</em> cần một danh từ song song với danh từ <em>'independence'</em>.<br><strong>Paraphrase:</strong> <em>develops independence and ___</em> = <em>developed greater independence... improved their <strong>adaptability</strong></em>; cụm cột Benefits <em>'adjust to new environments'</em> chính là giải thích nghĩa cho từ <strong>adaptability</strong> (khả năng thích nghi)."
+                    },
+                    {
+                        id: 5,
+                        answers: ["faculty mentor", "mentor"],
+                        displayAnswer: "faculty mentor / mentor",
+                        qKeyword: "• Students receive support from a (5) ___ assigned by the faculty",
+                        pEvidence: "• Each student is assigned a <strong>faculty mentor</strong> who provides guidance throughout the degree programme.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Ngữ pháp:</strong> Sau mạo từ <em>'a'</em> cần một danh từ/cụm danh từ đếm được số ít.<br><strong>Paraphrase:</strong> <em>receive support from a ___ assigned by the faculty</em> = <em>assigned a <strong>faculty mentor</strong> who provides guidance</em> (được phân công một cố vấn khoa hướng dẫn). Điền <strong>faculty mentor</strong> (2 từ) hoặc <strong>mentor</strong> (1 từ) đều đúng chuẩn."
+                    },
+                    {
+                        id: 6,
+                        answers: ["practical experience", "experience"],
+                        displayAnswer: "practical experience",
+                        qKeyword: "• Includes internships and leadership workshops → Benefits: Provides real-world (6) ___",
+                        pEvidence: "• Through these activities, students can build professional connections and gain <strong>practical experience</strong> before graduation.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Paraphrase:</strong> <em>Provides real-world ___</em> = <em>gain <strong>practical experience</strong></em> (tích lũy kinh nghiệm thực tế). Cụm danh từ 2 từ chính xác trong đoạn 6 là <strong>practical experience</strong>."
+                    },
+                    {
+                        id: 7,
+                        answers: ["personal statement"],
+                        displayAnswer: "personal statement",
+                        qKeyword: "• Application requires: Academic results, letters of recommendation and a (7) ___",
+                        pEvidence: "• Applicants are required to submit academic transcripts, a <strong>personal statement</strong>, and two recommendation letters.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Ngữ pháp:</strong> Sau mạo từ <em>'a'</em> cần một cụm danh từ số ít.<br><strong>Paraphrase:</strong> <em>Academic results</em> = <em>academic transcripts</em> (bảng điểm); <em>letters of recommendation</em> = <em>recommendation letters</em> (thư giới thiệu). Hồ sơ thứ 3 được liệt kê sau mạo từ <em>'a'</em> là <strong>personal statement</strong> (bài luận cá nhân)."
+                    },
+                    {
+                        id: 8,
+                        answers: ["future leaders"],
+                        displayAnswer: "future leaders",
+                        qKeyword: "• Programme Goal: Aims to train (8) ___ for the future and encourage others to follow their dreams",
+                        pEvidence: "• the ultimate purpose of the scholarship is not only to provide financial assistance but also to prepare <strong>future leaders</strong>.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Paraphrase:</strong> <em>Aims to train ___</em> = <em>ultimate purpose ... to prepare <strong>future leaders</strong></em> (đào tạo/chuẩn bị cho những nhà lãnh đạo tương lai). Cụm 2 từ cần điền là <strong>future leaders</strong>."
+                    }
+                ]
+            },
+            2: {
+                headerTitle: "💼 Bài 2: Internship Programmes for University Students",
+                subHeader: "Bài đọc song song Anh - Việt: Internship Programmes for University Students: A Comparative Study",
+                quizInstruction: `Write <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS</span> for each answer.`,
+                tableTitle: "Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 2: Questions 1–8)",
+                tableSubtitle: "Phân tích chi tiết điểm mạnh và điểm yếu của 3 chương trình thực tập (Google, Deloitte, Unilever) đối chiếu với văn bản.",
+                paragraphs: [
+                    {
+                        enTitle: "Paragraph 1–2 (Study Overview & Methodology)",
+                        viTitle: "Đoạn 1–2 (Tổng quan nghiên cứu & Phương pháp)",
+                        enHtml: `In 2024, the National Graduate Employment Centre carried out a study to compare internship programmes offered by three well-known companies: Google, Deloitte, and Unilever. The purpose of the research was to identify the strengths and weaknesses of each programme and help university students make better career decisions.<br><br>The study involved 600 undergraduate students from different universities. Most participants were in their final two years of higher education and were considering future career options. Researchers collected data through interviews, surveys, and workplace observations during the internship period.`,
+                        viHtml: `Vào năm 2024, Trung tâm Việc làm Sinh viên Tốt nghiệp Quốc gia đã thực hiện một nghiên cứu nhằm so sánh các chương trình thực tập được cung cấp bởi ba công ty nổi tiếng: Google, Deloitte và Unilever. Mục đích của nghiên cứu là xác định điểm mạnh và điểm yếu của từng chương trình, đồng thời giúp sinh viên đại học đưa ra các quyết định nghề nghiệp sáng suốt hơn.<br><br>Nghiên cứu có sự tham gia của 600 sinh viên đại học đến từ các trường khác nhau. Hầu hết người tham gia đang trong hai năm cuối của bậc giáo dục đại học và đang cân nhắc các lựa chọn nghề nghiệp tương lai. Các nhà nghiên cứu thu thập dữ liệu thông qua phỏng vấn, khảo sát và quan sát tại nơi làm việc trong suốt thời gian thực tập.`
+                    },
+                    {
+                        enTitle: "Paragraph 3–4 (Google's Internship Programme)",
+                        viTitle: "Đoạn 3–4 (Chương trình thực tập của Google)",
+                        enHtml: `Google's internship programme was the most competitive. Students were required to submit academic transcripts, recommendation letters, and a personal statement before being invited to an interview. The programme lasted twelve weeks and interns worked on real projects alongside software engineers and product managers. <span id="ev-1" class="evidence-span">Each intern was assigned a mentor and received weekly feedback sessions.</span> Participants particularly appreciated the opportunity to develop technical and professional skills in a highly innovative environment.<br><br><span id="ev-2" class="evidence-span">However, many students reported that the workload was extremely demanding.</span> Several interns worked more than 45 hours per week during important project deadlines. Some participants also felt that the fast-paced environment made it difficult to maintain a healthy work-life balance.`,
+                        viHtml: `Chương trình thực tập của Google có tính cạnh tranh cao nhất. Sinh viên được yêu cầu nộp bảng điểm học tập, thư giới thiệu và bài luận cá nhân trước khi được mời phỏng vấn. Chương trình kéo dài mười hai tuần và các thực tập sinh được làm việc trong các dự án thực tế cùng với các kỹ sư phần mềm và quản lý sản phẩm. <span class="evidence-span">Mỗi thực tập sinh được phân công một người cố vấn và nhận được các buổi phản hồi/đánh giá hàng tuần.</span> Những người tham gia đặc biệt đánh giá cao cơ hội phát triển kỹ năng chuyên môn và kỹ thuật trong một môi trường giàu tính đổi mới.<br><br><span class="evidence-span">Tuy nhiên, nhiều sinh viên phản ánh rằng khối lượng công việc (workload) cực kỳ khắt khe/nặng nề.</span> Một số thực tập sinh phải làm việc hơn 45 giờ mỗi tuần vào những giai đoạn chạy hạn chót dự án quan trọng. Một vài người tham gia cũng cảm thấy môi trường nhịp độ nhanh khiến họ khó duy trì sự cân bằng lành mạnh giữa công việc và cuộc sống.`
+                    },
+                    {
+                        enTitle: "Paragraph 5–6 (Deloitte's Internship Programme)",
+                        viTitle: "Đoạn 5–6 (Chương trình thực tập của Deloitte)",
+                        enHtml: `Deloitte offered a ten-week internship programme focusing on consulting and business management. Interns participated in client meetings, market research activities, and team presentations. <span id="ev-3" class="evidence-span">The company also organised weekly workshops covering communication skills, leadership, and career planning.</span> <span id="ev-4" class="evidence-span">Many students stated that the programme helped them broaden their horizons because they worked with clients from different industries.</span><br><br>One weakness of Deloitte's programme was the limited amount of individual mentoring. Although interns received support from managers, several participants felt that they needed more personalised guidance. <span id="ev-5" class="evidence-span">In addition, some interns spent a large proportion of their time preparing presentation slides rather than working directly with clients.</span>`,
+                        viHtml: `Deloitte cung cấp chương trình thực tập kéo dài mười tuần tập trung vào tư vấn và quản trị kinh doanh. Thực tập sinh tham gia vào các cuộc họp với khách hàng, hoạt động nghiên cứu thị trường và thuyết trình nhóm. <span class="evidence-span">Công ty cũng tổ chức các buổi hội thảo (workshops) hàng tuần bao gồm kỹ năng giao tiếp, lãnh đạo và lập kế hoạch nghề nghiệp.</span> <span class="evidence-span">Nhiều sinh viên cho biết chương trình giúp họ mở mang tầm nhìn vì họ được làm việc với khách hàng đến từ nhiều ngành nghề khác nhau.</span><br><br>Một điểm yếu trong chương trình của Deloitte là sự hạn chế về cố vấn cá nhân. Mặc dù thực tập sinh nhận được sự hỗ trợ từ các quản lý, nhiều người cảm thấy họ cần sự hướng dẫn mang tính cá nhân hóa hơn. <span class="evidence-span">Ngoài ra, một số thực tập sinh dành phần lớn thời gian để chuẩn bị các trang trình chiếu (presentation slides) thay vì làm việc trực tiếp với khách hàng.</span>`
+                    },
+                    {
+                        enTitle: "Paragraph 7–8 (Unilever's Internship Programme)",
+                        viTitle: "Đoạn 7–8 (Chương trình thực tập của Unilever)",
+                        enHtml: `Unilever's internship programme lasted eight weeks and focused on marketing, supply chain management, and human resources. <span id="ev-6" class="evidence-span">Compared with the other companies, Unilever placed greater emphasis on training.</span> During the first week, interns attended intensive workshops on teamwork, problem-solving, and business communication. Participants also rotated between different departments, allowing them to gain a broader understanding of the organisation.<br><br><span id="ev-7" class="evidence-span">Nevertheless, some students believed that the programme was too short.</span> They felt that just as they became familiar with their responsibilities, the internship came to an end. <span id="ev-8" class="evidence-span">Others reported that department rotations sometimes prevented them from developing specialist knowledge in a single area.</span>`,
+                        viHtml: `Chương trình thực tập của Unilever kéo dài tám tuần và tập trung vào tiếp thị, quản lý chuỗi cung ứng và nhân sự. <span class="evidence-span">So với các công ty khác, Unilever đặt trọng tâm lớn hơn vào công tác đào tạo (training).</span> Trong tuần đầu tiên, thực tập sinh tham dự các buổi hội thảo chuyên sâu về làm việc nhóm, giải quyết vấn đề và giao tiếp kinh doanh. Người tham gia cũng được luân chuyển giữa các phòng ban khác nhau, cho phép họ có được sự hiểu biết rộng hơn về tổ chức.<br><br><span class="evidence-span">Tuy nhiên, một số sinh viên tin rằng chương trình quá ngắn (too short).</span> Họ cảm thấy ngay khi vừa mới quen với trách nhiệm công việc của mình thì kỳ thực tập đã kết thúc. <span class="evidence-span">Những người khác cho biết việc luân chuyển phòng ban đôi khi ngăn cản họ phát triển kiến thức chuyên sâu (specialist knowledge) trong một lĩnh vực duy nhất.</span>`
+                    },
+                    {
+                        enTitle: "Paragraph 9 (Conclusion)",
+                        viTitle: "Đoạn 9 (Kết luận)",
+                        enHtml: `Overall, the researchers concluded that all three programmes provided valuable opportunities for students to develop qualifications, gain practical experience, and improve future employment prospects. However, each company demonstrated different strengths and weaknesses depending on its priorities and organisational culture.`,
+                        viHtml: `Nhìn chung, các nhà nghiên cứu kết luận rằng cả ba chương trình đều mang lại những cơ hội quý giá giúp sinh viên phát triển năng lực chuyên môn, tích lũy kinh nghiệm thực tế và cải thiện triển vọng việc làm trong tương lai. Tuy nhiên, mỗi công ty lại thể hiện những điểm mạnh và điểm yếu khác nhau tùy thuộc vào mức độ ưu tiên và văn hóa tổ chức của mình.`
+                    }
+                ],
+                questions: [
+                    {
+                        id: 1,
+                        answers: ["feedback", "feedback sessions"],
+                        displayAnswer: "feedback / feedback sessions",
+                        qKeyword: "• Google (Strengths): Assigned a personal mentor and given (1) ___ every week",
+                        pEvidence: "• Each intern was assigned a mentor and received weekly <strong>feedback sessions</strong> (hoặc <strong>feedback</strong>).",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ (NO MORE THAN TWO WORDS).<br><strong>Paraphrase:</strong> <em>given ___ every week</em> = <em>received weekly <strong>feedback sessions</strong></em> (nhận các buổi phản hồi hàng tuần). Điền <strong>feedback</strong> (1 từ) hoặc <strong>feedback sessions</strong> (2 từ) đều hoàn toàn chính xác."
+                    },
+                    {
+                        id: 2,
+                        answers: ["workload"],
+                        displayAnswer: "workload",
+                        qKeyword: "• Google (Weaknesses): Heavy (2) ___ and poor work-life balance",
+                        pEvidence: "• However, many students reported that the <strong>workload</strong> was extremely demanding.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau tính từ <em>'Heavy'</em> (nặng nề/lớn) cần một danh từ.<br><strong>Paraphrase:</strong> <em>Heavy ___</em> = <em>the <strong>workload</strong> was extremely demanding</em> (khối lượng công việc cực kỳ nặng nề/đòi hỏi cao). Danh từ cần điền là <strong>workload</strong>."
+                    },
+                    {
+                        id: 3,
+                        answers: ["workshops"],
+                        displayAnswer: "workshops",
+                        qKeyword: "• Deloitte (Strengths): Regular (3) ___ about different skills",
+                        pEvidence: "• The company also organised weekly <strong>workshops</strong> covering communication skills, leadership, and career planning.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau tính từ <em>'Regular'</em> (thường xuyên/định kỳ) cần một danh từ.<br><strong>Paraphrase:</strong> <em>Regular ___ about different skills</em> = <em>organised weekly <strong>workshops</strong> covering communication skills, leadership...</em> (tổ chức các buổi hội thảo hàng tuần về các kỹ năng khác nhau). Từ cần điền là <strong>workshops</strong>."
+                    },
+                    {
+                        id: 4,
+                        answers: ["clients"],
+                        displayAnswer: "clients",
+                        qKeyword: "• Deloitte (Strengths): Interact with (4) ___ from different fields.",
+                        pEvidence: "• because they worked with <strong>clients</strong> from different industries.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau động từ <em>'Interact with'</em> (tương tác/làm việc với) cần một danh từ chỉ đối tượng.<br><strong>Paraphrase:</strong> <em>Interact with ___ from different fields</em> = <em>worked with <strong>clients</strong> from different industries</em> (làm việc với khách hàng từ nhiều ngành nghề khác nhau). Từ cần điền là <strong>clients</strong>."
+                    },
+                    {
+                        id: 5,
+                        answers: ["slides"],
+                        displayAnswer: "slides",
+                        qKeyword: "• Deloitte (Weaknesses): Too much time spent preparing presentation (5) ___",
+                        pEvidence: "• spent a large proportion of their time preparing presentation <strong>slides</strong>",
+                        explanation: "<strong>Ngữ pháp:</strong> Cụm danh từ ghép <em>'presentation ___'</em> khớp trực tiếp với văn bản.<br><strong>Paraphrase:</strong> <em>Too much time spent</em> = <em>spent a large proportion of their time</em> (dành phần lớn thời gian); giữ nguyên cụm <em>preparing presentation <strong>slides</strong></em>. Từ cần điền là <strong>slides</strong>."
+                    },
+                    {
+                        id: 6,
+                        answers: ["training"],
+                        displayAnswer: "training",
+                        qKeyword: "• Unilever (Strengths): Prioritise (6) ___ and department rotations",
+                        pEvidence: "• Unilever placed greater emphasis on <strong>training</strong>. ... Participants also rotated between different departments",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau ngoại động từ <em>'Prioritise'</em> (ưu tiên/chú trọng) cần một danh từ làm tân ngữ.<br><strong>Paraphrase:</strong> <em>Prioritise ___</em> = <em>placed greater emphasis on <strong>training</strong></em> (đặt trọng tâm lớn hơn vào đào tạo). Từ cần điền là <strong>training</strong>."
+                    },
+                    {
+                        id: 7,
+                        answers: ["short"],
+                        displayAnswer: "short",
+                        qKeyword: "• Unilever (Weaknesses): Internship period was too (7) ___",
+                        pEvidence: "• Nevertheless, some students believed that the programme was too <strong>short</strong>.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau trạng từ chỉ mức độ <em>'too'</em> cần một tính từ.<br><strong>Paraphrase:</strong> <em>Internship period was too ___</em> = <em>the programme was too <strong>short</strong></em> (chương trình thực tập quá ngắn). Tính từ cần điền là <strong>short</strong>."
+                    },
+                    {
+                        id: 8,
+                        answers: ["specialist"],
+                        displayAnswer: "specialist",
+                        qKeyword: "• Unilever (Weaknesses): Limited opportunity to gain (8) ___ knowledge",
+                        pEvidence: "• prevented them from developing <strong>specialist</strong> knowledge in a single area.",
+                        explanation: "<strong>Ngữ pháp:</strong> Trước danh từ <em>'knowledge'</em> cần một danh từ/tính từ bổ nghĩa.<br><strong>Paraphrase:</strong> <em>Limited opportunity to gain ___ knowledge</em> = <em>prevented them from developing <strong>specialist</strong> knowledge</em> (ngăn cản họ phát triển kiến thức chuyên sâu). Từ cần điền là <strong>specialist</strong>."
+                    }
+                ]
+            }
+        };
+
+        // 2. KHỞI TẠO & CHUYỂN ĐỔI BÀI ĐỌC
+        document.addEventListener("DOMContentLoaded", () => {
+            switchPassage(2); // Mở mặc định Bài 2 vừa tích hợp
+            initDictionaryFeature();
+        });
+
+        function switchPassage(passageId) {
+            currentPassageId = passageId;
+            const data = passagesDB[passageId];
+
+            // Cập nhật trạng thái nút Tab
+            [1, 2].forEach(id => {
+                const btn = document.getElementById(`tab-btn-${id}`);
+                if (id === passageId) {
+                    btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-amber-400 text-slate-950 shadow-sm";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-blue-900/70 text-blue-100 hover:bg-blue-800 border border-blue-700/70";
+                }
+            });
+
+            // Cập nhật tiêu đề & hướng dẫn
+            document.getElementById("mainPassageTitle").innerHTML = `<span>${data.headerTitle}</span>`;
+            document.getElementById("passageSubHeader").querySelector("span").textContent = data.subHeader;
+            document.getElementById("quizInstruction").innerHTML = data.quizInstruction;
+            document.getElementById("tableSectionTitle").querySelector("span").textContent = data.tableTitle;
+            document.getElementById("tableSectionSubtitle").textContent = data.tableSubtitle;
+
+            // Ẩn/Hiện bảng bài tập tương ứng
+            const ex1 = document.getElementById("exercise-passage-1");
+            const ex2 = document.getElementById("exercise-passage-2");
+
+            if (passageId === 1) {
+                ex1.classList.remove("hidden");
+                ex2.classList.add("hidden");
+            } else {
+                ex1.classList.add("hidden");
+                ex2.classList.remove("hidden");
+            }
+
+            // Ẩn huy hiệu điểm & đóng popup từ điển
+            document.getElementById("scoreBadge").classList.add("hidden");
+            closeDictPopup();
+
+            // Render lại bài đọc & bảng Paraphrase
+            renderPassage();
+            renderParaphraseTable();
+
+            // Giữ nguyên trạng thái ẩn/hiện tiếng Việt và highlight hiện tại
+            applyVietnameseVisibility();
+            applyHighlightState();
+        }
+
+        // Render 2 cột song song Anh - Việt
+        function renderPassage() {
+            const container = document.getElementById("passageContainer");
+            const paragraphs = passagesDB[currentPassageId].paragraphs;
+            container.innerHTML = paragraphs.map(item => `
+                <div class="grid grid-cols-1 md:grid-cols-2 transition-colors hover:bg-slate-50/70">
+                    <!-- English Column -->
+                    <div class="p-6 md:border-r border-slate-200 reading-font en-text-container">
+                        <h3 class="font-sans font-bold text-blue-950 text-base mb-2">${item.enTitle}</h3>
+                        <p class="text-slate-700 text-[15px] leading-relaxed">${item.enHtml}</p>
+                    </div>
+                    <!-- Vietnamese Column -->
+                    <div class="p-6 bg-emerald-50/20 md:bg-transparent viet-col border-t md:border-t-0 border-dashed border-slate-200">
+                        <h3 class="font-bold text-emerald-800 text-base mb-2">${item.viTitle}</h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed">${item.viHtml}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Render Bảng tổng hợp Paraphrase
+        function renderParaphraseTable() {
+            const tbody = document.getElementById("paraphraseTableBody");
+            const questions = passagesDB[currentPassageId].questions;
+            tbody.innerHTML = questions.map(q => `
+                <tr class="hover:bg-slate-50 transition" id="table-row-${q.id}">
+                    <td class="py-4 px-4 text-center font-bold text-slate-700">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-100 text-blue-900 text-xs">${q.id}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 font-bold text-xs border border-emerald-200">
+                            ${q.displayAnswer}
+                        </span>
+                        <button onclick="locateEvidence(${q.id})" class="mt-1.5 block text-[11px] text-blue-800 hover:underline font-medium">
+                            ↑ Xem trên bài đọc
+                        </button>
+                    </td>
+                    <td class="py-4 px-4 text-slate-600 leading-relaxed text-xs sm:text-sm">${q.qKeyword}</td>
+                    <td class="py-4 px-4 text-slate-800 bg-amber-50/40 leading-relaxed text-xs sm:text-sm">${q.pEvidence}</td>
+                    <td class="py-4 px-4 text-slate-700 leading-relaxed text-xs sm:text-sm">${q.explanation}</td>
+                </tr>
+            `).join("");
+        }
+
+        // 3. CÁC CHỨC NĂNG TƯƠNG TÁC
+        let isVietVisible = true;
+        function toggleVietnamese() {
+            isVietVisible = !isVietVisible;
+            applyVietnameseVisibility();
+        }
+
+        function applyVietnameseVisibility() {
+            const vietCols = document.querySelectorAll(".viet-col");
+            const passageHeader = document.getElementById("passageHeader");
+            const toggleText = document.getElementById("toggleVietText");
+
+            vietCols.forEach(col => {
+                col.style.display = isVietVisible ? "" : "none";
+            });
+
+            const rows = document.querySelectorAll("#passageContainer > div");
+            rows.forEach(row => {
+                if (isVietVisible) {
+                    row.classList.add("md:grid-cols-2");
+                    row.classList.remove("md:grid-cols-1");
+                } else {
+                    row.classList.remove("md:grid-cols-2");
+                    row.classList.add("md:grid-cols-1");
+                }
+            });
+
+            if (isVietVisible) {
+                passageHeader.classList.add("md:grid-cols-2");
+                passageHeader.classList.remove("md:grid-cols-1");
+                toggleText.textContent = "Ẩn cột Tiếng Việt";
+            } else {
+                passageHeader.classList.remove("md:grid-cols-2");
+                passageHeader.classList.add("md:grid-cols-1");
+                toggleText.textContent = "Hiện cột Tiếng Việt";
+            }
+        }
+
+        let allHighlighted = false;
+        function toggleAllHighlights() {
+            allHighlighted = !allHighlighted;
+            applyHighlightState();
+        }
+
+        function applyHighlightState() {
+            const spans = document.querySelectorAll(".evidence-span");
+            const btnText = document.getElementById("toggleHighlightText");
+
+            spans.forEach(span => {
+                if (allHighlighted) {
+                    span.classList.add("evidence-highlight");
+                } else {
+                    span.classList.remove("evidence-highlight", "evidence-active");
+                }
+            });
+
+            btnText.textContent = allHighlighted ? "Tắt tô sáng dẫn chứng" : "Hiện tất cả dẫn chứng";
+        }
+
+        // Cuộn tới và nhấp nháy dẫn chứng của từng câu hỏi
+        function locateEvidence(qId) {
+            document.querySelectorAll(".evidence-active").forEach(el => {
+                el.classList.remove("evidence-active");
+            });
+
+            const target = document.getElementById(`ev-${qId}`);
+            if (target) {
+                target.classList.add("evidence-highlight", "evidence-active");
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast(`Đã định vị dẫn chứng cho Câu ${qId} trên bài đọc!`);
+            }
+        }
+
+        // Chấm điểm bài làm
+        function checkAnswers() {
+            const questions = passagesDB[currentPassageId].questions;
+            let score = 0;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                const userVal = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+
+                const isCorrect = q.answers.includes(userVal);
+
+                input.classList.remove("border-blue-600", "border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50");
+
+                if (isCorrect) {
+                    score++;
+                    input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                    feedback.innerHTML = `<span class="text-emerald-600">✓ Chính xác!</span>`;
+                } else {
+                    input.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+                    feedback.innerHTML = `<span class="text-rose-600">✗ Chưa đúng (Đáp án: ${q.displayAnswer})</span>`;
+                }
+            });
+
+            const scoreBadge = document.getElementById("scoreBadge");
+            const scoreValue = document.getElementById("scoreValue");
+            scoreValue.textContent = score;
+            scoreBadge.classList.remove("hidden");
+            showToast(`Bạn đã trả lời đúng ${score}/${questions.length} câu!`);
+        }
+
+        // Hiển thị toàn bộ đáp án
+        function showAllAnswers() {
+            const questions = passagesDB[currentPassageId].questions;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                input.value = q.displayAnswer.split(" / ")[0];
+                input.classList.remove("border-blue-600", "border-rose-500", "bg-rose-50");
+                input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                feedback.innerHTML = `<span class="text-emerald-600">✓ Đã điền đáp án</span>`;
+            });
+            showToast("Đã hiển thị toàn bộ đáp án chuẩn!");
+        }
+
+        // Làm lại từ đầu
+        function resetQuiz() {
+            const questions = passagesDB[currentPassageId].questions;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                input.value = "";
+                input.classList.remove("border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50", "text-emerald-900", "text-rose-900");
+                input.classList.add("border-blue-600", "bg-blue-50/50");
+                feedback.innerHTML = "";
+            });
+            document.getElementById("scoreBadge").classList.add("hidden");
+            showToast("Đã xóa toàn bộ câu trả lời để làm lại.");
+        }
+
+        // Hiển thị thông báo góc màn hình
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMsg");
+            toastMsg.textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        // 4. TÍNH NĂNG TRA TỪ ĐIỂN ANH - VIỆT KHI NHẤN ĐÚP (DOUBLE-CLICK)
+        const localIeltsDict = {
+            // Từ vựng Bài 1
+            "pursue": { phonetic: "/pəˈsjuː/", pos: "động từ (v)", meaning: "theo đuổi (học vấn, mục tiêu, sự nghiệp)", example: "Students apply for scholarships to pursue higher education overseas." },
+            "jointly": { phonetic: "/ˈdʒɔɪntli/", pos: "trạng từ (adv)", meaning: "cùng nhau, phối hợp chung", example: "The scholarship is jointly offered by the University of Melbourne and partners." },
+            "institutions": { phonetic: "/ˌɪnstɪˈtjuːʃnz/", pos: "danh từ số nhiều (n)", meaning: "các cơ sở giáo dục, tổ chức, viện nghiên cứu", example: "Several partner institutions in Asia and Europe." },
+            "outstanding": { phonetic: "/aʊtˈstændɪŋ/", pos: "tính từ (adj)", meaning: "xuất sắc, nổi bật, vượt trội", example: "Supporting outstanding students who demonstrate strong academic performance." },
+            "demonstrate": { phonetic: "/ˈdemənstreɪt/", pos: "động từ (v)", meaning: "thể hiện, chứng minh", example: "Demonstrate strong academic performance and leadership potential." },
+            "commitment": { phonetic: "/kəˈmɪtmənt/", pos: "danh từ (n)", meaning: "sự cam kết, sự tận tâm", example: "A commitment to making a positive contribution to society." },
+            "tuition": { phonetic: "/tjuˈɪʃn/", pos: "danh từ (n)", meaning: "học phí (tuition fee)", example: "Successful applicants may receive up to 100% tuition fee coverage." },
+            "coverage": { phonetic: "/ˈkʌvərɪdʒ/", pos: "danh từ (n)", meaning: "mức chi trả, sự bao gồm/tài trợ", example: "100% tuition fee coverage depending on academic achievements." },
+            "allowance": { phonetic: "/əˈlaʊəns/", pos: "danh từ (n)", meaning: "tiền trợ cấp, phụ cấp", example: "The programme provides a living allowance of AUD 12,000 each year." },
+            "relocate": { phonetic: "/ˌriːləʊˈkeɪt/", pos: "động từ (v)", meaning: "chuyển đến nơi ở mới, di dời", example: "A one-time travel grant to help students relocate to Australia." },
+            "semester": { phonetic: "/sɪˈmestə(r)/", pos: "danh từ (n)", meaning: "học kỳ", example: "Students are encouraged to study abroad for at least one semester." },
+            "recipients": { phonetic: "/rɪˈsɪpiənts/", pos: "danh từ số nhiều (n)", meaning: "người nhận (học bổng, giải thưởng)", example: "Many former recipients reported that living overseas broadened their horizons." },
+            "horizons": { phonetic: "/həˈraɪznz/", pos: "danh từ số nhiều (n)", meaning: "tầm nhìn, chân trời kiến thức (broaden one's horizons: mở mang tầm mắt)", example: "Living overseas helped them broaden their horizons." },
+            "independence": { phonetic: "/ˌɪndɪˈpendəns/", pos: "danh từ (n)", meaning: "tính độc lập, sự tự lập", example: "Students developed greater independence while studying abroad." },
+            "adaptability": { phonetic: "/əˌdæptəˈbɪləti/", pos: "danh từ (n)", meaning: "khả năng thích nghi", example: "They also improved their adaptability in unfamiliar environments." },
+            "mentoring": { phonetic: "/ˈmentɔːrɪŋ/", pos: "danh từ (n)", meaning: "sự cố vấn, hướng dẫn", example: "Students have access to research facilities and academic mentoring." },
+            "faculty": { phonetic: "/ˈfæklti/", pos: "danh từ (n)", meaning: "khoa (trong trường đại học), đội ngũ giảng viên", example: "Each student is assigned a faculty mentor." },
+            "mentor": { phonetic: "/ˈmentɔː(r)/", pos: "danh từ (n)", meaning: "người cố vấn, người hướng dẫn", example: "A faculty mentor provides guidance throughout the degree programme." },
+            "qualifications": { phonetic: "/ˌkwɒlɪfɪˈkeɪʃnz/", pos: "danh từ số nhiều (n)", meaning: "bằng cấp, trình độ chuyên môn", example: "Improve their qualifications in their chosen fields." },
+            "multinational": { phonetic: "/ˌmʌltiˈnæʃnəl/", pos: "tính từ (adj)", meaning: "đa quốc gia", example: "Representatives from multinational companies such as Deloitte and Google." },
+            "transcripts": { phonetic: "/ˈtrænskrɪpts/", pos: "danh từ số nhiều (n)", meaning: "bảng điểm học tập", example: "Applicants are required to submit academic transcripts." },
+            "ambitions": { phonetic: "/æmˈbɪʃnz/", pos: "danh từ số nhiều (n)", meaning: "hoài bão, tham vọng, khát vọng", example: "An essay that demonstrates clear career ambitions." },
+            "ultimate": { phonetic: "/ˈʌltɪmət/", pos: "tính từ (adj)", meaning: "cuối cùng, tối hậu, cao nhất", example: "The ultimate purpose of the scholarship is to prepare future leaders." },
+
+            // Từ vựng Bài 2: Internship Programmes
+            "comparative": { phonetic: "/kəmˈpærətɪv/", pos: "tính từ (adj)", meaning: "có tính chất so sánh", example: "Internship Programmes for University Students: A Comparative Study." },
+            "undergraduate": { phonetic: "/ˌʌndəˈɡrædʒuət/", pos: "tính từ / danh từ", meaning: "sinh viên đại học (chưa tốt nghiệp)", example: "The study involved 600 undergraduate students." },
+            "observations": { phonetic: "/ˌɒbzəˈveɪʃnz/", pos: "danh từ số nhiều (n)", meaning: "sự quan sát", example: "Data collected through interviews, surveys, and workplace observations." },
+            "alongside": { phonetic: "/əˌlɒŋˈsaɪd/", pos: "giới từ (prep)", meaning: "cùng với, sát cánh bên", example: "Interns worked on real projects alongside software engineers." },
+            "innovative": { phonetic: "/ˈɪnəveɪtɪv/", pos: "tính từ (adj)", meaning: "đổi mới, sáng tạo", example: "Develop skills in a highly innovative environment." },
+            "workload": { phonetic: "/ˈwɜːkləʊd/", pos: "danh từ (n)", meaning: "khối lượng công việc", example: "Many students reported that the workload was extremely demanding." },
+            "demanding": { phonetic: "/dɪˈmɑːndɪŋ/", pos: "tính từ (adj)", meaning: "khắt khe, đòi hỏi cao, vất vả", example: "The workload was extremely demanding during deadlines." },
+            "consulting": { phonetic: "/kənˈsʌltɪŋ/", pos: "danh từ (n)", meaning: "lĩnh vực tư vấn (quản trị/kinh doanh)", example: "Deloitte offered a programme focusing on consulting." },
+            "personalised": { phonetic: "/ˈpɜːsənəlaɪzd/", pos: "tính từ (adj)", meaning: "được cá nhân hóa, thiết kế riêng cho từng cá nhân", example: "Participants felt that they needed more personalised guidance." },
+            "proportion": { phonetic: "/prəˈpɔːʃn/", pos: "danh từ (n)", meaning: "tỷ lệ, phần", example: "Interns spent a large proportion of their time preparing slides." },
+            "emphasis": { phonetic: "/ˈemfəsɪs/", pos: "danh từ (n)", meaning: "sự nhấn mạnh, trọng tâm", example: "Unilever placed greater emphasis on training." },
+            "intensive": { phonetic: "/ɪnˈtensɪv/", pos: "tính từ (adj)", meaning: "chuyên sâu, tập trung cao độ", example: "Interns attended intensive workshops on teamwork." },
+            "rotated": { phonetic: "/rəʊˈteɪtɪd/", pos: "động từ (V-ed)", meaning: "luân chuyển, xoay vòng", example: "Participants also rotated between different departments." },
+            "rotations": { phonetic: "/rəʊˈteɪʃnz/", pos: "danh từ số nhiều (n)", meaning: "sự luân chuyển (giữa các bộ phận/phòng ban)", example: "Department rotations prevented them from developing specialist knowledge." },
+            "specialist": { phonetic: "/ˈspeʃəlɪst/", pos: "danh từ / tính từ", meaning: "chuyên sâu, thuộc về chuyên gia", example: "Developing specialist knowledge in a single area." },
+            "prospects": { phonetic: "/ˈprɒspekts/", pos: "danh từ số nhiều (n)", meaning: "triển vọng, cơ hội (employment prospects: triển vọng việc làm)", example: "Improve future employment prospects." }
+        };
+
+        let currentSpokenWord = "";
+
+        function initDictionaryFeature() {
+            const passageContainer = document.getElementById("passageContainer");
+            passageContainer.addEventListener("dblclick", (e) => {
+                if (e.target.closest(".en-text-container")) {
+                    handleWordDoubleClick(e);
+                }
+            });
+
+            document.addEventListener("mousedown", (e) => {
+                const popup = document.getElementById("dictPopup");
+                if (!popup.contains(e.target)) {
+                    closeDictPopup();
+                }
+            });
+        }
+
+        async function handleWordDoubleClick(e) {
+            const selection = window.getSelection();
+            let selectedText = selection.toString().trim();
+            selectedText = selectedText.replace(/^[^a-zA-Z-]+|[^a-zA-Z-]+$/g, "");
+            
+            if (!selectedText || selectedText.includes(" ") || selectedText.length < 2) {
+                return;
+            }
+
+            const lowerWord = selectedText.toLowerCase();
+            currentSpokenWord = selectedText;
+
+            const popup = document.getElementById("dictPopup");
+            const dictWordEl = document.getElementById("dictWord");
+            const dictPhoneticEl = document.getElementById("dictPhonetic");
+            const dictContentEl = document.getElementById("dictContent");
+
+            dictWordEl.textContent = selectedText;
+            dictPhoneticEl.textContent = "";
+            dictContentEl.innerHTML = `
+                <div class="flex items-center gap-2 text-blue-800 py-3">
+                    <svg class="animate-spin h-4 w-4 text-blue-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Đang tra cứu từ điển Anh - Việt...</span>
+                </div>
+            `;
+
+            positionPopup(e.clientX, e.clientY);
+            popup.classList.remove("hidden");
+
+            if (localIeltsDict[lowerWord]) {
+                const entry = localIeltsDict[lowerWord];
+                dictPhoneticEl.textContent = entry.phonetic;
+                dictContentEl.innerHTML = `
+                    <div class="inline-block px-2 py-0.5 bg-blue-50 text-blue-900 border border-blue-200 rounded text-xs font-semibold">
+                        ${entry.pos}
+                    </div>
+                    <div class="text-slate-900 font-semibold text-base leading-snug">
+                        ${entry.meaning}
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-xs text-slate-600 italic">
+                        <span class="font-semibold not-italic text-slate-500">Ngữ cảnh:</span> "${entry.example}"
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const [dictRes, transRes] = await Promise.allSettled([
+                    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lowerWord)}`).then(r => r.ok ? r.json() : null),
+                    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(lowerWord)}&langpair=en|vi`).then(r => r.ok ? r.json() : null)
+                ]);
+
+                let phonetic = "";
+                let pos = "";
+                let enDef = "";
+                let viMeaning = "";
+
+                if (dictRes.status === "fulfilled" && dictRes.value && dictRes.value[0]) {
+                    const data = dictRes.value[0];
+                    phonetic = data.phonetic || (data.phonetics?.find(p => p.text)?.text) || "";
+                    if (data.meanings && data.meanings[0]) {
+                        pos = data.meanings[0].partOfSpeech || "";
+                        enDef = data.meanings[0].definitions?.[0]?.definition || "";
+                    }
+                }
+
+                if (transRes.status === "fulfilled" && transRes.value?.responseData?.translatedText) {
+                    viMeaning = transRes.value.responseData.translatedText;
+                }
+
+                dictPhoneticEl.textContent = phonetic;
+
+                if (viMeaning || enDef) {
+                    dictContentEl.innerHTML = `
+                        ${pos ? `<span class="inline-block px-2 py-0.5 bg-blue-50 text-blue-900 border border-blue-200 rounded text-xs font-semibold">${pos}</span>` : ""}
+                        ${viMeaning ? `<div class="text-slate-900 font-bold text-base leading-snug capitalize">${viMeaning}</div>` : ""}
+                        ${enDef ? `<div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-semibold text-slate-700">Định nghĩa Anh-Anh:</span> ${enDef}</div>` : ""}
+                    `;
+                } else {
+                    dictContentEl.innerHTML = `<p class="text-slate-500 text-xs">Không tìm thấy định nghĩa cho từ "<strong>${selectedText}</strong>".</p>`;
+                }
+            } catch (err) {
+                dictContentEl.innerHTML = `<p class="text-rose-600 text-xs">Không thể kết nối máy chủ từ điển lúc này. Vui lòng thử lại.</p>`;
+            }
+        }
+
+        function positionPopup(clientX, clientY) {
+            const popup = document.getElementById("dictPopup");
+            const popupWidth = 340;
+            const popupHeight = 220;
+
+            let left = clientX - popupWidth / 2;
+            let top = clientY + 16;
+
+            if (left < 12) left = 12;
+            if (left + popupWidth > window.innerWidth - 12) {
+                left = window.innerWidth - popupWidth - 12;
+            }
+            if (top + popupHeight > window.innerHeight - 12) {
+                top = clientY - popupHeight - 16;
+            }
+
+            popup.style.left = `${left}px`;
+            popup.style.top = `${Math.max(12, top)}px`;
+        }
+
+        function closeDictPopup() {
+            document.getElementById("dictPopup").classList.add("hidden");
+        }
+
+        function speakWord() {
+            if (!currentSpokenWord || !("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(currentSpokenWord);
+            utterance.lang = "en-US";
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
